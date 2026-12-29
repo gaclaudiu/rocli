@@ -72,6 +72,8 @@ jobs:
   smoke:
     needs: build
     strategy:
+      # Show both results, even when one system fails.
+      fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
@@ -80,16 +82,22 @@ jobs:
         with:
           name: dist
           path: dist
-      - name: Run the packaged executable
-        shell: bash
+      - name: Run the packaged executable (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -Path dist/rocli-*-win-x64.zip -DestinationPath app
+          ./app/rocli.exe --version
+          if ($LASTEXITCODE -ne 0) { throw 'rocli --version failed' }
+          ./app/rocli.exe verifirma --help
+          if ($LASTEXITCODE -ne 0) { throw 'rocli verifirma --help failed' }
+      - name: Run the packaged executable (Linux)
+        if: runner.os == 'Linux'
         run: |
           set -euo pipefail
           mkdir app
-          if [ "$RUNNER_OS" = Windows ]; then
-            unzip -q dist/rocli-*-win-x64.zip -d app
-          else
-            tar -xzf dist/rocli-*-linux-x64.tar.gz -C app
-          fi
+          tar -xzf dist/rocli-*-linux-x64.tar.gz -C app
           app/rocli --version
           app/rocli verifirma --help
 
