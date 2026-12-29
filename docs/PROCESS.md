@@ -1,7 +1,8 @@
 # The rocli software factory
 
 ## The loop
-1. **Task:** one issue with acceptance criteria (see docs/TASKS.md).
+1. **Task:** a maintainer writes an issue with acceptance criteria and labels it `ready`;
+   the agent takes them in order (docs/QUEUE.md).
 2. **Contract:** check outside facts against the official source before coding.
 3. **Test first** for every bug: see it fail, then fix.
 4. **Gates:** `scripts/verify.ps1`. CI runs the same script.
@@ -22,5 +23,5 @@
 
 ## Next improvements
 - Decide whether to pin the SDK with global.json, so new analyzer rules arrive on purpose.
-- Make the label-triggered agent workflow, only after several good manual rounds.
+- Review how the issue queue went after its first few pull requests.
 - Add a scheduled, maintainer-run contract check against ANAF, outside CI.

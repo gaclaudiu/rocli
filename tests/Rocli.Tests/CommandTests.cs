@@ -101,7 +101,7 @@ public sealed class CommandTests : IDisposable
         Check.Equal(0, await Run("verifirma", "--help"));
         Check.Equal(0, await Run("--version"));
         Check.Contains("verifirma", _out.ToString());
-        Check.Contains("0.2.0", _out.ToString());
+        Check.Contains(typeof(CliApp).Assembly.GetName().Version!.ToString(3), _out.ToString());
     }
 
     [Test]
