@@ -1,9 +1,16 @@
 name: release
+run-name: release - ${{ inputs.version || github.ref_name }}
 on:
   push:
     tags: ['v*.*.*']
-  # The "Run workflow" button: releases the version in Directory.Build.props from main.
+  # The "Run workflow" button: releases main. The typed version names the run
+  # and must match Directory.Build.props.
   workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, e.g. 0.2.0
+        required: true
+        type: string
 concurrency:
   group: release
 permissions:
@@ -21,10 +28,15 @@ jobs:
           dotnet-version: 10.0.x
       - name: Work out the version
         id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
         run: |
           set -euo pipefail
           version=$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' Directory.Build.props)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Bad version in Directory.Build.props: $version"; exit 1; }
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$REQUESTED" != "$version" ]; then
+            echo "You typed a different version than Directory.Build.props has ($version)"; exit 1
+          fi
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
           elif [ -n "$(git ls-remote --tags origin "refs/tags/v$version")" ]; then
