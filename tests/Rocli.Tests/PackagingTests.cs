@@ -15,7 +15,7 @@ public class PackagingTests
         Check.Equal(6, files.Count);
         Check.Contains("releases/download/v1.2.3/rocli-1.2.3-win-arm64.zip", files["winget/SomeOne.rocli.installer.yaml"]);
         Check.Contains(new string('A', 64), files["winget/SomeOne.rocli.installer.yaml"]);
-        Check.Equal("1.2.3", JsonDocument.Parse(files["scoop/rocli.json"]).RootElement.GetProperty("version").GetString());
+        Check.Equal("1.2.3", JsonElement.Parse(files["scoop/rocli.json"]).GetProperty("version").GetString());
         Check.Equal("package", XDocument.Parse(files["chocolatey/rocli.nuspec"]).Root!.Name.LocalName);
         Check.Contains("-Checksum64 '" + new string('a', 64), files["chocolatey/tools/chocolateyInstall.ps1"]);
     }

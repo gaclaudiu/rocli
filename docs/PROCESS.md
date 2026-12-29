@@ -16,8 +16,10 @@
 | 2026-12-29 | The spec asked for MSTest, but the build sandbox cannot reach NuGet | Own small test runner; NuGet.config has no sources; gate 1 rejects package references |
 | 2026-12-29 | Analyzers rejected the test style (CA1822) | Rule off for the test project only |
 | 2026-12-29 | 25 green tests, yet `verifirma 1439 9840` looked up 14399840 | Failing test added, then fixed. Review the diff even when tests pass |
+| 2026-12-29 | First CI run failed: the runner's newer .NET SDK added rule CA2026, unknown to the 10.0.116 used to build | Code fixed. A local pass is not proof: CI on the pull request is the gate |
 
 ## Next improvements
-- Run verify.ps1 and a release dry run on Windows (not yet done).
+- Do a release dry run (not yet done).
+- Decide whether to pin the SDK with global.json, so new analyzer rules arrive on purpose.
 - Make the label-triggered agent workflow, only after several good manual rounds.
 - Add a scheduled, maintainer-run contract check against ANAF, outside CI.

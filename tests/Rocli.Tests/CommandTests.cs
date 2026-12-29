@@ -52,7 +52,7 @@ public sealed class CommandTests : IDisposable
     public async Task JsonOutputParses()
     {
         Check.Equal(0, await Run("verifirma", "14399840", "--json", "--date", "2026-12-29"));
-        var json = JsonDocument.Parse(_out.ToString()).RootElement;
+        var json = JsonElement.Parse(_out.ToString());
         Check.Equal("found", json.GetProperty("status").GetString());
         Check.True(json.GetProperty("vat_payer").GetBoolean());
         Check.Equal("2026-12-29", json.GetProperty("checked_on").GetString());
@@ -131,7 +131,7 @@ public sealed class CommandTests : IDisposable
         var cuis = Fake.Cuis(150).Select(c => c.ToString(System.Globalization.CultureInfo.InvariantCulture)).ToList();
         _handler = new FakeHandler((n, body) => n == 1 ? (HttpStatusCode.OK, Fake.AllFound(body)) : (HttpStatusCode.InternalServerError, ""));
         Check.Equal(3, await Run("verifirma", "--file", Input(cuis), "--out", Out("r.json")));
-        var statuses = JsonDocument.Parse(File.ReadAllText(Out("r.json"))).RootElement.EnumerateArray().Select(e => e.GetProperty("status").GetString()).ToList();
+        var statuses = JsonElement.Parse(File.ReadAllText(Out("r.json"))).EnumerateArray().Select(e => e.GetProperty("status").GetString()).ToList();
         Check.Equal(100, statuses.Count(s => s == "found"));
         Check.Equal(50, statuses.Count(s => s == "failed"));
     }
