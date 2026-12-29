@@ -1,0 +1,93 @@
+name: release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: bash scripts/verify.sh
+      - name: Publish, package, hash and generate manifests
+        env:
+          PUBLISHER: ${{ vars.PUBLISHER }}
+        run: |
+          set -euo pipefail
+          [ -n "$PUBLISHER" ] || { echo 'Set the PUBLISHER repository variable.'; exit 1; }
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Bad tag: $GITHUB_REF_NAME"; exit 1; }
+          mkdir -p dist
+          for rid in win-x64 win-arm64 linux-x64 linux-arm64; do
+            # Linux builds must not need libicu, which minimal images lack. Windows keeps ICU for time zone names.
+            invariant=false
+            [[ $rid == linux-* ]] && invariant=true
+            # nuget.org is used only here, for Microsoft's runtime packs.
+            dotnet publish src/Rocli -c Release -r "$rid" --self-contained -p:PublishSingleFile=true \
+              -p:IncludeNativeLibrariesForSelfExtract=true -p:InvariantGlobalization=$invariant -p:DebugType=none \
+              -p:Version="$version" -p:RestoreSources=https://api.nuget.org/v3/index.json -o "publish/$rid"
+            cp LICENSE "publish/$rid/"
+            if [[ $rid == win-* ]]; then
+              (cd "publish/$rid" && zip -q "../../dist/rocli-$version-$rid.zip" rocli.exe LICENSE)
+            else
+              chmod +x "publish/$rid/rocli"
+              tar -czf "dist/rocli-$version-$rid.tar.gz" -C "publish/$rid" rocli LICENSE
+            fi
+          done
+          (cd dist && sha256sum rocli-* > SHA256SUMS.txt)
+          ./publish/linux-x64/rocli --version
+          hash() { sha256sum "dist/rocli-$version-$1.zip" | cut -d' ' -f1; }
+          dotnet run --project tools/Rocli.Packaging -- "$version" "$GITHUB_REPOSITORY" "$PUBLISHER" "$(hash win-x64)" "$(hash win-arm64)" dist/manifests
+          (cd dist/manifests && zip -qr "../manifests-$version.zip" .)
+          rm -rf dist/manifests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  smoke:
+    needs: build
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Run the packaged executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir app
+          if [ "$RUNNER_OS" = Windows ]; then
+            unzip -q dist/rocli-*-win-x64.zip -d app
+          else
+            tar -xzf dist/rocli-*-linux-x64.tar.gz -C app
+          fi
+          app/rocli --version
+          app/rocli verifirma --help
+
+  publish:
+    needs: smoke
+    runs-on: ubuntu-latest
+    # Configure required reviewers on this environment: it is the manual approval gate.
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes --verify-tag

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The test runner calls instance methods, so "make it static" does not apply. -->
+    <NoWarn>CA1822</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Rocli.Core/Rocli.Core.csproj" />
+    <ProjectReference Include="../../src/Rocli.Verifirma/Rocli.Verifirma.csproj" />
+    <ProjectReference Include="../../src/Rocli/Rocli.csproj" />
+    <ProjectReference Include="../../tools/Rocli.Packaging/Rocli.Packaging.csproj" />
+  </ItemGroup>
+</Project>

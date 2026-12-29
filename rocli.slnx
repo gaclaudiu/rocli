@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Rocli.Core/Rocli.Core.csproj" />
+  <Project Path="src/Rocli.Verifirma/Rocli.Verifirma.csproj" />
+  <Project Path="src/Rocli/Rocli.csproj" />
+  <Project Path="tools/Rocli.Packaging/Rocli.Packaging.csproj" />
+  <Project Path="tests/Rocli.Tests/Rocli.Tests.csproj" />
+</Solution>
