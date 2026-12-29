@@ -2,6 +2,33 @@
 
 Command-line tools for Romanian public services. Unofficial: not affiliated with ANAF.
 
+## Install
+
+No .NET installation is needed. Both installers download the latest release, check its
+SHA-256 and install it for your user only, without administrator rights.
+
+**Windows** (x64, arm64), in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/gaclaudiu/rocli/main/scripts/install.ps1 | iex
+```
+
+**Linux** (x64, arm64, glibc based):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/gaclaudiu/rocli/main/scripts/install.sh | sh
+```
+
+Then run `rocli --version` in a new terminal. Run the same command again to update.
+You can read [install.ps1](scripts/install.ps1) and [install.sh](scripts/install.sh) first,
+or download the files yourself from [Releases](https://github.com/gaclaudiu/rocli/releases).
+The executables are not code signed yet, so Windows may show a warning for a manual download.
+
+Linux needs `curl`, `tzdata`, `ca-certificates` and OpenSSL. Alpine (musl) is not supported.
+
+**Uninstall:** delete `%LOCALAPPDATA%\Programs\rocli` and remove it from your user PATH
+(Windows), or delete `~/.local/bin/rocli` (Linux).
+
 ## verifirma
 
 ```
@@ -10,7 +37,16 @@ rocli verifirma RO14399840 --json
 rocli verifirma --file suppliers.csv --out report.xlsx
 ```
 
-`suppliers.csv` needs a header row with a `cui` column, comma or semicolon separated.
+Start from the template, [examples/suppliers.csv](examples/suppliers.csv):
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/gaclaudiu/rocli/main/examples/suppliers.csv
+```
+
+In PowerShell, use `curl.exe` instead of `curl`.
+
+The file needs a header row with a `cui` column, comma or semicolon separated.
+Other columns are ignored and are not copied to the report.
 `--date yyyy-MM-dd` checks the situation on a given day (default: today in Romania).
 `--out` accepts `.csv`, `.json` and `.xlsx`, and replaces an existing report.
 
@@ -18,15 +54,6 @@ Exit codes: `0` all found, `1` some not found or invalid, `2` usage error, `3` A
 
 ANAF allows one request per second, up to 100 companies each. rocli stays within that
 for a single run; do not start several runs in parallel.
-
-## Install
-
-Download from the GitHub release. No .NET installation is needed.
-
-- **Windows** (x64, arm64): unzip and run `rocli.exe`.
-- **Linux** (x64, arm64, glibc based): `tar -xzf rocli-*.tar.gz`, then `./rocli`.
-  Needs `tzdata`, `ca-certificates` and OpenSSL, which most distributions include.
-  Alpine (musl) is not supported.
 
 ## Build
 
@@ -38,5 +65,11 @@ dotnet run --project src/Rocli -- verifirma 14399840
 bash scripts/verify.sh   # Linux
 ```
 
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Releasing
-See docs/RELEASING.md.
+See [docs/RELEASING.md](docs/RELEASING.md).
+
+## License
+[MIT](LICENSE)
