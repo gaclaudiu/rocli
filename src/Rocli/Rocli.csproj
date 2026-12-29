@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Rocli.Core/Rocli.Core.csproj" />
+    <ProjectReference Include="../Rocli.Curs/Rocli.Curs.csproj" />
     <ProjectReference Include="../Rocli.Verifirma/Rocli.Verifirma.csproj" />
   </ItemGroup>
 </Project>

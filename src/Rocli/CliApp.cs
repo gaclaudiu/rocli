@@ -1,6 +1,5 @@
 using System.Reflection;
 using Rocli.Core;
-using Rocli.Verifirma;
 
 namespace Rocli;
 
@@ -47,7 +46,7 @@ public sealed class CliApp(IReadOnlyList<ICommand> commands)
             context.Error.WriteLine(ex.Message);
             return ExitCodes.Usage;
         }
-        catch (AnafException ex)
+        catch (ServiceException ex)
         {
             context.Error.WriteLine(ex.Message);
             return ExitCodes.ServiceFailure;
