@@ -18,9 +18,9 @@
 | 2026-12-29 | 25 green tests, yet `verifirma 1439 9840` looked up 14399840 | Failing test added, then fixed. Review the diff even when tests pass |
 | 2026-12-29 | First CI run failed: the runner's newer .NET SDK added rule CA2026, unknown to the 10.0.116 used to build | Code fixed. A local pass is not proof: CI on the pull request is the gate |
 | 2026-12-29 | The agent's session could not push a tag (HTTP 403) | Release can also start from a "Run workflow" button; the approval gate is unchanged |
+| 2026-12-29 | First release run: the Windows smoke test called `unzip`, which the runner's Bash does not have. The local dry run had covered only the build job | Windows uses PowerShell to unpack and run. Treat an unrun workflow job as untested |
 
 ## Next improvements
-- Do a release dry run (not yet done).
 - Decide whether to pin the SDK with global.json, so new analyzer rules arrive on purpose.
 - Make the label-triggered agent workflow, only after several good manual rounds.
 - Add a scheduled, maintainer-run contract check against ANAF, outside CI.
