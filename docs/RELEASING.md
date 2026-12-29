@@ -8,7 +8,7 @@ One-time setup (maintainer only):
 
 Each release:
 1. Set `<Version>` in Directory.Build.props.
-2. Merge to `main`, then **Actions > release > Run workflow** (or push a `vX.Y.Z` tag that matches).
+2. Merge to `main`, then **Actions > release > Run workflow** and type the same version (or push a `vX.Y.Z` tag that matches).
    Approve the run. A manual run creates the tag itself, after approval.
 3. The release holds two Windows zips, two Linux tar.gz files, SHA256SUMS.txt and manifests-X.Y.Z.zip.
 
