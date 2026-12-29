@@ -21,7 +21,8 @@ Read this, then docs/PROCESS.md and the task you were given.
 - Data goes to stdout, everything else to stderr. Exit codes are in `ExitCodes`.
 - Never write a command line or file value into YAML, XML or a script without validating it.
 - Ask a maintainer before changing workflows, release settings or package manifests.
-- Never publish, tag, or merge your own pull request.
+- Never publish, tag, approve or merge a pull request. Merging is the maintainer's.
+- Reviewing a pull request: follow docs/REVIEW.md.
 
 ## Done means
 The gates pass, the acceptance criteria are ticked, and the pull request shows the output.

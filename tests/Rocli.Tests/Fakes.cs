@@ -19,7 +19,7 @@ internal static class Fake
     public static string Response(IEnumerable<object> found, params long[] notFound) => JsonSerializer.Serialize(new { found, notFound });
 
     public static long[] Asked(string requestBody) =>
-        JsonDocument.Parse(requestBody).RootElement.EnumerateArray().Select(e => e.GetProperty("cui").GetInt64()).ToArray();
+        JsonElement.Parse(requestBody).EnumerateArray().Select(e => e.GetProperty("cui").GetInt64()).ToArray();
 
     public static string AllFound(string requestBody) => Response(Asked(requestBody).Select(c => Company(c)));
 
