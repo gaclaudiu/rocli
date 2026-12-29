@@ -6,7 +6,7 @@
 3. **Test first** for every bug: see it fail, then fix.
 4. **Gates:** `scripts/verify.ps1`. CI runs the same script.
 5. **Prove the gates:** for important rules, break the code on purpose and see a test fail.
-6. **Review:** read the diff as a stranger would, then a maintainer merges.
+6. **Review:** Claude reviews green fix PRs (docs/REVIEW.md), major issues are escalated, a maintainer merges.
 7. **Refine:** anything that went wrong gets a row below and, if possible, an automated check.
 
 ## Refinement log
