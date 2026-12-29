@@ -54,16 +54,16 @@ internal static class Output
         // Remote text goes to a terminal, so control characters (escape sequences) are dropped.
         static string Safe(string value) => new(value.Where(c => !char.IsControl(c)).ToArray());
 
-        writer.WriteLine($"Name              {Safe(company.Name)}");
-        writer.WriteLine($"CUI               {company.Cui}");
-        writer.WriteLine($"Address           {Safe(company.Address)}");
-        writer.WriteLine($"Registered on     {Plain(company.RegisteredOn)}");
-        writer.WriteLine($"VAT payer         {YesNo(company.VatPayer)}");
-        writer.WriteLine($"VAT on collection {YesNo(company.VatOnCollection)}");
-        writer.WriteLine($"Inactive          {YesNo(company.Inactive)}");
-        writer.WriteLine($"Split VAT         {YesNo(company.SplitVat)}");
-        writer.WriteLine($"e-Factura         {YesNo(company.EFactura)}");
-        writer.WriteLine($"Checked for       {Plain(checkedOn)}");
+        writer.WriteLine($"Name                  {Safe(company.Name)}");
+        writer.WriteLine($"CUI                   {company.Cui}");
+        writer.WriteLine($"Address               {Safe(company.Address)}");
+        writer.WriteLine($"Registered on         {Plain(company.RegisteredOn)}");
+        writer.WriteLine($"VAT payer             {YesNo(company.VatPayer)}");
+        writer.WriteLine($"VAT on collection     {YesNo(company.VatOnCollection)}");
+        writer.WriteLine($"Inactive              {YesNo(company.Inactive)}");
+        writer.WriteLine($"Split VAT             {YesNo(company.SplitVat)}");
+        writer.WriteLine($"RO e-Factura register {YesNo(company.EFactura)}");
+        writer.WriteLine($"Checked for           {Plain(checkedOn)}");
     }
 
     public static string Json(IReadOnlyList<LookupResult> results, DateOnly checkedOn, bool single)

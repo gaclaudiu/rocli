@@ -37,6 +37,9 @@ rocli verifirma RO14399840 --json
 rocli verifirma --file suppliers.csv --out report.xlsx
 ```
 
+`RO e-Factura register` (`efactura` in CSV, XLSX and JSON) says whether the company is listed in
+ANAF's RO e-Factura register on the checked date; `no` does not say whether it issues e-invoices.
+
 Start from the template, [examples/suppliers.csv](examples/suppliers.csv):
 
 ```sh

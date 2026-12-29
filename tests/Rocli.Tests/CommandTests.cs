@@ -37,7 +37,8 @@ public sealed class CommandTests : IDisposable
     {
         Check.Equal(0, await Run("verifirma", "RO14399840"));
         Check.Contains("EXEMPLU SRL", _out.ToString());
-        Check.Contains("VAT payer         yes", _out.ToString());
+        Check.Contains("VAT payer             yes", _out.ToString());
+        Check.Contains("RO e-Factura register no", _out.ToString());
     }
 
     [Test]
