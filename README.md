@@ -55,6 +55,22 @@ Exit codes: `0` all found, `1` some not found or invalid, `2` usage error, `3` A
 ANAF allows one request per second, up to 100 companies each. rocli stays within that
 for a single run; do not start several runs in parallel.
 
+## curs
+
+Official exchange rates of the National Bank of Romania (BNR), from the XML files BNR publishes.
+
+```
+rocli curs                        # all currencies, latest publication
+rocli curs EUR USD
+rocli curs EUR --date 2026-12-26  # that day, or the last publication before it
+rocli curs EUR --json
+```
+
+The output states the publication date. For accounting or tax use, check which publication
+date your rules require: a rate published on one day is normally the one applied the next.
+
+Exit codes: `0` ok, `1` no rate for that currency or date, `2` usage error, `3` BNR failure.
+
 ## Build
 
 Needs the .NET 10 SDK.

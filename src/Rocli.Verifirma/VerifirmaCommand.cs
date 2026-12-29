@@ -169,8 +169,7 @@ public sealed class VerifirmaCommand(AnafClient client, TimeProvider time) : ICo
     {
         if (value is null)
         {
-            var zone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Bucharest");
-            return DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(time.GetUtcNow(), zone).DateTime);
+            return RomaniaTime.Today(time);
         }
 
         return DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)

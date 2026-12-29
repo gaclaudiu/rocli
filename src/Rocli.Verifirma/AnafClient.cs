@@ -2,10 +2,11 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 using System.Text.Json;
+using Rocli.Core;
 
 namespace Rocli.Verifirma;
 
-public sealed class AnafException : Exception
+public sealed class AnafException : ServiceException
 {
     public AnafException()
     {

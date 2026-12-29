@@ -1,11 +1,18 @@
 using System.Text;
 using Rocli;
 using Rocli.Core;
+using Rocli.Curs;
 using Rocli.Verifirma;
 
 Console.OutputEncoding = new UTF8Encoding(false);
 
-// Test hook: lets end-to-end tests point the real binary at a local fake. Loopback only.
+// Test hooks: let end-to-end tests point the real binary at a local fake. Loopback only.
+var bnrAddress = BnrClient.DefaultBaseAddress;
+if (Uri.TryCreate(Environment.GetEnvironmentVariable("ROCLI_BNR_URL"), UriKind.Absolute, out var localBnr) && localBnr.IsLoopback)
+{
+    bnrAddress = localBnr;
+}
+
 var endpoint = AnafClient.DefaultEndpoint;
 if (Uri.TryCreate(Environment.GetEnvironmentVariable("ROCLI_ANAF_URL"), UriKind.Absolute, out var local) && local.IsLoopback)
 {
@@ -21,7 +28,8 @@ Console.CancelKeyPress += (_, e) =>
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 var client = new AnafClient(http, endpoint, TimeProvider.System, Task.Delay);
-var app = new CliApp([new VerifirmaCommand(client, TimeProvider.System)]);
+var bnr = new BnrClient(http, bnrAddress, Task.Delay);
+var app = new CliApp([new VerifirmaCommand(client, TimeProvider.System), new CursCommand(bnr, TimeProvider.System)]);
 
 try
 {
