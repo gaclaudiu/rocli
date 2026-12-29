@@ -17,6 +17,7 @@
 | 2026-12-29 | Analyzers rejected the test style (CA1822) | Rule off for the test project only |
 | 2026-12-29 | 25 green tests, yet `verifirma 1439 9840` looked up 14399840 | Failing test added, then fixed. Review the diff even when tests pass |
 | 2026-12-29 | First CI run failed: the runner's newer .NET SDK added rule CA2026, unknown to the 10.0.116 used to build | Code fixed. A local pass is not proof: CI on the pull request is the gate |
+| 2026-12-29 | The agent's session could not push a tag (HTTP 403) | Release can also start from a "Run workflow" button; the approval gate is unchanged |
 
 ## Next improvements
 - Do a release dry run (not yet done).
